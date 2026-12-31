@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARCHIVO 003 | Acceso restringido</title>
+<title>ARCHIVO CONFIDENCIAL</title>
 
 <style>
 * {
@@ -14,95 +13,81 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background: #090909;
-    color: #dedede;
-    font-family: "Courier New", monospace;
+    background: #100d0e;
+    color: #e8dddd;
+    font-family: Georgia, serif;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
 }
 
-.panel {
+.container {
     width: 100%;
-    max-width: 480px;
-    border: 1px solid #663333;
-    padding: 30px;
-    background: #111;
+    max-width: 600px;
+    background: #1b1517;
+    border: 1px solid #743b40;
+    padding: 30px 22px;
     text-align: center;
-    box-shadow: 0 0 30px #25080855;
-}
-
-.stamp {
-    display: inline-block;
-    color: #c43b3b;
-    border: 2px solid #c43b3b;
-    padding: 7px 12px;
-    transform: rotate(-4deg);
-    font-weight: bold;
-    margin-bottom: 25px;
+    box-shadow: 0 0 25px #000;
 }
 
 h1 {
-    letter-spacing: 5px;
-    font-size: 27px;
-    color: #eee;
+    color: #bd555d;
+    letter-spacing: 3px;
+    font-size: 25px;
 }
 
 .subtitle {
-    color: #999;
-    font-size: 12px;
+    color: #a88e90;
+    font-size: 13px;
     letter-spacing: 2px;
-}
-
-hr {
-    border: 0;
-    border-top: 1px solid #492626;
-    margin: 25px 0;
+    margin-bottom: 30px;
 }
 
 input {
     width: 100%;
     padding: 14px;
-    background: #080808;
-    border: 1px solid #555;
+    background: #100d0e;
+    border: 1px solid #704047;
     color: white;
-    text-align: center;
-    font-family: inherit;
     font-size: 16px;
+    text-align: center;
     outline: none;
 }
 
-input:focus {
-    border-color: #a33;
-}
-
 button {
-    width: 100%;
-    padding: 13px;
     margin-top: 15px;
-    background: #641d1d;
-    border: 1px solid #a33;
+    padding: 13px 22px;
+    background: #722e37;
     color: white;
-    font-family: inherit;
-    letter-spacing: 2px;
+    border: none;
     cursor: pointer;
+    letter-spacing: 2px;
+    font-size: 13px;
 }
 
 button:hover {
-    background: #852929;
+    background: #9a414b;
 }
 
 #result {
     display: none;
-    margin-top: 25px;
-    font-size: 14px;
-    line-height: 1.6;
+    margin-top: 28px;
 }
 
-#result img {
-    width: 100%;
-    margin-top: 15px;
+#message {
+    line-height: 1.6;
+    margin: 18px 0;
+    overflow-wrap: anywhere;
+}
+
+#result img,
+#result video {
+    max-width: 100%;
+    max-height: 450px;
+    margin-top: 12px;
+    border: 1px solid #704047;
 }
 
 #result audio {
@@ -110,88 +95,217 @@ button:hover {
     margin-top: 15px;
 }
 
-.small {
-    color: #666;
-    font-size: 10px;
-    margin-top: 25px;
+.hidden {
+    display: none !important;
+}
+
+.footer {
+    color: #755f62;
+    font-size: 11px;
+    margin-top: 30px;
 }
 </style>
 </head>
 
 <body>
 
-<main class="panel">
+<div class="container">
 
-<div class="stamp">CONFIDENCIAL</div>
+    <h1>ARCHIVO.002</h1>
+    <div class="subtitle">DOCUMENTO RESTRINGIDO</div>
 
-<h1>ARCHIVO 003</h1>
-<p class="subtitle">SISTEMA DE AUTENTICACIÓN</p>
+    <p>Introduzca la contraseña de acceso.</p>
 
-<hr>
+    <input
+        type="text"
+        id="password"
+        placeholder="Contraseña..."
+        autocomplete="off"
+    >
 
-<p>Introduzca la clave de acceso para continuar.</p>
+    <button onclick="checkPassword()">ACCEDER</button>
 
-<input
-    type="text"
-    id="password"
-    placeholder="INGRESE LA CLAVE"
-    autocomplete="off"
->
+    <div id="result">
+        <p id="message"></p>
+        <img id="resultImage" class="hidden" alt="Imagen del archivo">
+        <video id="resultVideo" class="hidden" controls playsinline></video>
+        <audio id="resultAudio" class="hidden" controls></audio>
 
-<button onclick="checkPassword()">VERIFICAR ACCESO</button>
+        <button onclick="resetPage()">VOLVER A INTENTAR</button>
+    </div>
 
-<div id="result"></div>
+    <div class="footer">SISTEMA DE ARCHIVOS // ACCESO REGISTRADO</div>
 
-<p class="small">DOCUMENTO RESTRINGIDO · ARCHIVO 003</p>
-
-</main>
+</div>
 
 <script>
-const CANVA_URL = "PEGA_AQUI_TU_ENLACE_DE_CANVA";
+
+const CANVA_URL = " ";
+
+const falsePasswords = {
+
+    "mispapis": {
+        image: "imagen1.png",
+        message: "el día que sean pareja nos hacemos los sorprendidos 🙏 (xD me encanta joderlos en rol duren)"
+    },
+
+    "hola": {
+        image: "imagen2.png",
+        message: "si esta barnizando....eso significa que el barniz es un Barny licuado? 😟"
+    },
+
+    "sello": {
+        image: "imagen3.png",
+        message: "la vida no tiene color todo lo veo negro 🗣"
+    },
+
+    "puerta": {
+        image: "imagen4.png",
+        message: "el diavlo han abierto la puerta a Chayanne motivador 😱 mal pa ustedes no es la contraseña correcta."
+    },
+
+    "oscuro": {
+        image: "imagen5.png",
+        message: "no jefe usted no es la contraseña correcta 😛 pero ey, coffe and tea van por buen camino."
+    },
+
+    "motas": {
+        image: "imagen6.png",
+        message: "yo cuando la página falla por un punto en el código y llevo 2 horas corrigiendo (mendigo chatgpt yo confie en ti)"
+    },
+
+    "ausencia": {
+        image: "imagen7.png",
+        message: "i see you 👻"
+    },
+
+    "contraseña": {
+        image: "imagen8.png",
+        message: "yo no soy Richard waterson bbs sigan intentando"
+    },
+
+    "palanca": {
+        image: "imagen9.png",
+        message: "kiuvo mijos missa salundo y yo tmb"
+    },
+
+    "camino": {
+        image: "imagen10.png",
+        message: "no iba a repetir la misma contraseña mijitos 🫠 (por cierto lancen un pan)"
+    }
+
+};
 
 function checkPassword() {
+
     const password = document
         .getElementById("password")
-        .value.trim().toUpperCase();
+        .value.trim()
+        .toLowerCase();
 
     const result = document.getElementById("result");
+    const message = document.getElementById("message");
+    const image = document.getElementById("resultImage");
+    const video = document.getElementById("resultVideo");
+    const audio = document.getElementById("resultAudio");
 
-    if (password === "UMBRAL") {
+    result.style.display = "block";
+
+    image.classList.add("hidden");
+    video.classList.add("hidden");
+    audio.classList.add("hidden");
+
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+
+    // CONTRASEÑA CORRECTA
+
+    if (password === "umbral") {
         window.location.href = CANVA_URL;
         return;
     }
 
-    result.style.display = "block";
+    // VIDEO 1
 
-    if (password === "SOMBRA") {
-        result.innerHTML = `
-            <p>¿De verdad pensaste que todo sería tan oscuro?</p>
-            <p>ACCESO DENEGADO.</p>
-            <button onclick="retry()">INTENTAR DE NUEVO</button>
-        `;
-    } else if (password === "PUERTA") {
-        result.innerHTML = `
-            <p>Bonita puerta. Lástima que no sea la correcta.</p>
-            <p>ACCESO DENEGADO.</p>
-            <button onclick="retry()">INTENTAR DE NUEVO</button>
-        `;
-    } else {
-        result.innerHTML = `
-            <p>ACCESO INCORRECTO.</p>
-            <p>jsjsjjs perdón pero esta no era la contraseña correcta :³</p>
-            <img src="broma.png" alt="Mensaje de acceso incorrecto">
-            <audio controls>
-                <source src="tropezado.mp3" type="audio/mpeg">
-            </audio>
-            <button onclick="retry()">VOLVER A INTENTAR</button>
-        `;
+    if (password === "archivo") {
+        message.textContent = "";
+        video.src = "broma.mp4";
+        video.classList.remove("hidden");
+        video.load();
+        return;
     }
+
+    // VIDEO 2
+
+    if (password === "sombra") {
+        message.textContent = "";
+        video.src = "broma2.mp4";
+        video.classList.remove("hidden");
+        video.load();
+        return;
+    }
+
+    // CONTRASEÑAS FALSAS CON IMÁGENES
+
+    if (falsePasswords[password]) {
+
+        const data = falsePasswords[password];
+
+        message.textContent = data.message;
+        image.src = data.image;
+        image.classList.remove("hidden");
+
+        return;
+    }
+
+    // CUALQUIER OTRA CONTRASEÑA
+
+    message.textContent =
+        "jsjsjjs perdón pero esa no era la contraseña correcta vuelva a intentarlo :³";
+
+    image.src = "broma.jpg";
+    image.classList.remove("hidden");
+
+    audio.src = "jam%C3%A1s%20xd.mp3";
+    audio.classList.remove("hidden");
+    audio.load();
 }
 
-function retry() {
+function resetPage() {
+
     document.getElementById("password").value = "";
+
     document.getElementById("result").style.display = "none";
+
+    const video = document.getElementById("resultVideo");
+    const audio = document.getElementById("resultAudio");
+
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+
+    document.getElementById("resultImage").classList.add("hidden");
+    video.classList.add("hidden");
+    audio.classList.add("hidden");
+
+    document.getElementById("password").focus();
 }
+
+document.getElementById("password").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        checkPassword();
+    }
+});
+
 </script>
 
 </body>
