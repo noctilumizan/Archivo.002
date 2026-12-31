@@ -233,6 +233,271 @@ function checkPassword() {
     // VIDEO 1
 
     if (password === "archivo") {
+        message.textContent = "jsjsjjs perdón pero esa no era la contraseña correcta vuelva a intentarlo :³";
+        video.src = "broma.mp4";
+        video.classList.remove("hidden");
+        video.load();
+        return;
+    }
+
+    // VIDEO 2
+
+    if (password === "sombra") {
+        message.textContent = " cerca pero no. esa todavía no es la contraseña correcta :v";
+        video.src = "broma2.mp4";
+        video.classList.remove("hidden");
+        video.load();
+        return;
+    }
+
+    // CONTRASEÑAS FALSAS CON IMÁGENES
+
+    if (falsePasswords[password]) {
+
+        const data = falsePasswords[password];
+
+        message.textContent = data.message;
+        image.src = data.image;
+        image.classList.remove("hidden");
+
+        return;
+    }
+
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHIVO CONFIDENCIAL</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #100d0e;
+    color: #e8dddd;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: #1b1517;
+    border: 1px solid #743b40;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 0 25px #000;
+}
+
+h1 {
+    color: #bd555d;
+    letter-spacing: 3px;
+    font-size: 25px;
+}
+
+.subtitle {
+    color: #a88e90;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    background: #100d0e;
+    border: 1px solid #704047;
+    color: white;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+}
+
+button {
+    margin-top: 15px;
+    padding: 13px 22px;
+    background: #722e37;
+    color: white;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+button:hover {
+    background: #9a414b;
+}
+
+#result {
+    display: none;
+    margin-top: 28px;
+}
+
+#message {
+    line-height: 1.6;
+    margin: 18px 0;
+    overflow-wrap: anywhere;
+}
+
+#result img,
+#result video {
+    max-width: 100%;
+    max-height: 450px;
+    margin-top: 12px;
+    border: 1px solid #704047;
+}
+
+#result audio {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.footer {
+    color: #755f62;
+    font-size: 11px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>ARCHIVO 003</h1>
+    <div class="subtitle">DOCUMENTO RESTRINGIDO</div>
+
+    <p>Introduzca la contraseña de acceso.</p>
+
+    <input
+        type="text"
+        id="password"
+        placeholder="Contraseña..."
+        autocomplete="off"
+    >
+
+    <button onclick="checkPassword()">ACCEDER</button>
+
+    <div id="result">
+        <p id="message"></p>
+        <img id="resultImage" class="hidden" alt="Imagen del archivo">
+        <video id="resultVideo" class="hidden" controls playsinline></video>
+        <audio id="resultAudio" class="hidden" controls></audio>
+
+        <button onclick="resetPage()">VOLVER A INTENTAR</button>
+    </div>
+
+    <div class="footer">SISTEMA DE ARCHIVOS // ACCESO REGISTRADO</div>
+
+</div>
+
+<script>
+
+const CANVA_URL = "PEGA_AQUI_TU_ENLACE_DE_CANVA";
+
+const falsePasswords = {
+
+    "mispapis": {
+        image: "imagen1.png",
+        message: "el día que sean pareja nos hacemos los sorprendidos 🙏 (xD me encanta joderlos en rol duren)"
+    },
+
+    "hola": {
+        image: "imagen2.png",
+        message: "si esta barnizando....eso significa que el barniz es un Barny licuado? 😟"
+    },
+
+    "sello": {
+        image: "imagen3.png",
+        message: "la vida no tiene color todo lo veo negro 🗣"
+    },
+
+    "puerta": {
+        image: "imagen4.png",
+        message: "el diavlo han abierto la puerta a Chayanne motivador 😱 mal pa ustedes no es la contraseña correcta."
+    },
+
+    "oscuro": {
+        image: "imagen5.png",
+        message: "no jefe usted no es la contraseña correcta 😛 pero ey, coffe and tea van por buen camino."
+    },
+
+    "motas": {
+        image: "imagen6.png",
+        message: "yo cuando la página falla por un punto en el código y llevo 2 horas corrigiendo (mendigo chatgpt yo confie en ti)"
+    },
+
+    "ausencia": {
+        image: "imagen7.png",
+        message: "i see you 👻"
+    },
+
+    "contraseña": {
+        image: "imagen8.png",
+        message: "yo no soy Richard waterson bbs sigan intentando"
+    },
+
+    "palanca": {
+        image: "imagen9.png",
+        message: "kiuvo mijos missa salundo y yo tmb"
+    },
+
+    "camino": {
+        image: "imagen10.png",
+        message: "no iba a repetir la misma contraseña mijitos 🫠 (por cierto lancen un pan)"
+    }
+
+};
+
+function checkPassword() {
+
+    const password = document
+        .getElementById("password")
+        .value.trim()
+        .toLowerCase();
+
+    const result = document.getElementById("result");
+    const message = document.getElementById("message");
+    const image = document.getElementById("resultImage");
+    const video = document.getElementById("resultVideo");
+    const audio = document.getElementById("resultAudio");
+
+    result.style.display = "block";
+
+    image.classList.add("hidden");
+    video.classList.add("hidden");
+    audio.classList.add("hidden");
+
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+
+    // CONTRASEÑA CORRECTA
+
+    if (password === "umbral") {
+        window.location.href = CANVA_URL;
+        return;
+    }
+
+    // VIDEO 1
+
+    if (password === "archivo") {
         message.textContent = "";
         video.src = "broma.mp4";
         video.classList.remove("hidden");
@@ -265,16 +530,73 @@ function checkPassword() {
 
     // CUALQUIER OTRA CONTRASEÑA
 
-    message.textContent =
-        "jsjsjjs perdón pero esa no era la contraseña correcta vuelva a intentarlo :³";
+const randomImages = [
+    "random1.jpg",
+    "random2.png",
+    "random3.jpg",
+    "random4.jpg",
+    "random5.png",
+    "random6.jpg",
+    "random7.jpg",
+    "random8.jpg",
+    "random9.jpg",
+    "random10.jpg"
+];
 
-    image.src = "broma.jpg";
-    image.classList.remove("hidden");
+const randomMessages = {
+    "random3.jpg": "así te imagino probando cualquier otra palabra que no está en la lista 😗",
+    "random8.jpg": "pov: tu probando cualquier webada como contraseña",
+    "random9.jpg": "cuando me preguntan cual es la contraseña correcta:",
+    "random10.jpg": "REVIVAN EL SERVER 🗣"
+};
 
-    audio.src = "jam%C3%A1s%20xd.mp3";
-    audio.classList.remove("hidden");
-    audio.load();
+// Elegir una imagen al azar
+const randomIndex = Math.floor(Math.random() * randomImages.length);
+const selectedImage = randomImages[randomIndex];
+
+// Mostrar el mensaje correspondiente
+message.textContent = randomMessages[selectedImage] ||
+    "jsjsjjs nuh uh esa no es la contraseña vuelva a intentarlo :³";
+
+// Mostrar imagen
+image.src = selectedImage;
+image.classList.remove("hidden");
 }
+
+function resetPage() {
+
+    document.getElementById("password").value = "";
+
+    document.getElementById("result").style.display = "none";
+
+    const video = document.getElementById("resultVideo");
+    const audio = document.getElementById("resultAudio");
+
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+
+    document.getElementById("resultImage").classList.add("hidden");
+    video.classList.add("hidden");
+    audio.classList.add("hidden");
+
+    document.getElementById("password").focus();
+}
+
+document.getElementById("password").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        checkPassword();
+    }
+});
+
+</script>
+
+</body>
+</html>
 
 function resetPage() {
 
